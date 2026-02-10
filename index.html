@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dispensasi Siswa - SMA Negeri 1 Magetan</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header dengan logo dan waktu -->
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/SMA_Negeri_1_Magetan_Logo.png" alt="Logo SMA Negeri 1 Magetan" class="logo">
+                <div class="school-name">
+                    <h1>SMA Negeri 1 Magetan</h1>
+                    <p>Sistem Dispensasi Siswa</p>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="datetime">
+                <div id="date"></div>
+                <div id="time"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Bagian kiri: Panel Admin -->
+        <div class="admin-panel">
+            <h2><i class="fas fa-users-cog"></i> Panel Admin Dispensasi</h2>
+            
+            <div class="operator-section">
+                <h3><i class="fas fa-user-tie"></i> Operator</h3>
+                <div class="operator-select">
+                    <label for="operator">Pilih Operator:</label>
+                    <select id="operator">
+                        <option value="1">Operator 1 (Bu Sari)</option>
+                        <option value="2">Operator 2 (Pak Budi)</option>
+                        <option value="3">Operator 3 (Bu Rina)</option>
+                        <option value="4">Operator 4 (Pak Joko)</option>
+                        <option value="5">Operator 5 (Bu Dewi)</option>
+                        <option value="6">Operator 6 (Pak Agus)</option>
+                        <option value="7">Operator 7 (Bu Lina)</option>
+                        <option value="8">Operator 8 (Pak Hendra)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h3><i class="fas fa-plus-circle"></i> Tambah Data Dispensasi</h3>
+                <div class="form-group">
+                    <label for="studentName">Nama Siswa:</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama siswa">
+                </div>
+                <div class="form-group">
+                    <label for="studentClass">Kelas:</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: XII IPA 3">
+                </div>
+                <div class="form-group">
+                    <label for="dispensationType">Jenis Dispensasi:</label>
+                    <select id="dispensationType">
+                        <option value="Izin Sakit">Izin Sakit</option>
+                        <option value="Izin Keluar Sekolah">Izin Keluar Sekolah</option>
+                        <option value="Izin Tidak Mengikuti Pelajaran">Izin Tidak Mengikuti Pelajaran</option>
+                        <option value="Izin Telat Datang">Izin Telat Datang</option>
+                        <option value="Izin Pulang Lebih Awal">Izin Pulang Lebih Awal</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="dispensationTime">Waktu Dispensasi:</label>
+                    <input type="text" id="dispensationTime" placeholder="Contoh: 2 jam pelajaran">
+                </div>
+                <div class="form-group">
+                    <label for="queueNumber">Nomor Antrian:</label>
+                    <input type="number" id="queueNumber" placeholder="Masukkan nomor antrian" min="1">
+                </div>
+                
+                <div class="button-group">
+                    <button id="addBtn" class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Tambah ke Antrian
+                    </button>
+                    <button id="clearBtn" class="btn btn-secondary">
+                        <i class="fas fa-trash-alt"></i> Hapus Data
+                    </button>
+                </div>
+            </div>
+
+            <div class="data-section">
+                <h3><i class="fas fa-list"></i> Data Antrian Dispensasi</h3>
+                <div class="table-container">
+                    <table id="dispensationTable">
+                        <thead>
+                            <tr>
+                                <th>No. Antrian</th>
+                                <th>Nama Siswa</th>
+                                <th>Kelas</th>
+                                <th>Jenis Dispensasi</th>
+                                <th>Waktu</th>
+                                <th>Operator</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bagian kanan: Tampilan Antrian -->
+        <div class="queue-display">
+            <div class="current-queue-section">
+                <h2><i class="fas fa-bullhorn"></i> Antrian Saat Ini</h2>
+                <div class="queue-info">
+                    <div class="queue-label">SILAHKAN MENUJU KE</div>
+                    <div id="currentQueueNumber" class="queue-number">--</div>
+                    <div class="queue-details">
+                        <div id="currentStudentName" class="detail-item">Nama: -</div>
+                        <div id="currentStudentClass" class="detail-item">Kelas: -</div>
+                        <div id="currentDispensationType" class="detail-item">Jenis: -</div>
+                        <div id="currentOperator" class="detail-item">Operator: -</div>
+                    </div>
+                </div>
+                
+                <div class="call-section">
+                    <button id="callBtn" class="btn-call">
+                        <i class="fas fa-bullhorn"></i> PANGGIL ANTRIAN
+                    </button>
+                    <button id="nextBtn" class="btn-next">
+                        <i class="fas fa-forward"></i> ANTRIAN SELANJUTNYA
+                    </button>
+                    
+                    <div class="audio-controls">
+                        <label for="volume">Volume Suara:</label>
+                        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.7">
+                        <span id="volumeValue">70%</span>
+                    </div>
+                    
+                    <div class="announcement-status">
+                        <i class="fas fa-volume-up"></i>
+                        <span id="announcementText">Siap mengumumkan panggilan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="queue-list-section">
+                <h3><i class="fas fa-clipboard-list"></i> Daftar Antrian Menunggu</h3>
+                <div id="waitingQueue" class="waiting-queue">
+                    <!-- Daftar antrian akan diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> Petunjuk Penggunaan</h3>
+                <ol>
+                    <li>Masukkan data dispensasi siswa di panel admin</li>
+                    <li>Pastikan operator yang bertugas sudah dipilih</li>
+                    <li>Klik "PANGGIL ANTRIAN" untuk memanggil siswa dengan suara</li>
+                    <li>Gunakan "ANTRIAN SELANJUTNYA" untuk pindah ke antrian berikutnya</li>
+                    <li>Atur volume suara sesuai kebutuhan</li>
+                </ol>
+            </div>
+        </div>
+    </main>
+
+    <!-- Audio untuk panggilan -->
+    <audio id="announcementSound" src="https://assets.mixkit.co/sfx/preview/mixkit-airport-announcement-1236.mp3"></audio>
+    
+    <footer>
+        <p>Sistem Dispensasi Siswa &copy; 2023 SMA Negeri 1 Magetan. Hak Cipta Dilindungi.</p>
+        <p>Jl. Pahlawan No. 123, Magetan, Jawa Timur | Telp: (0351) 123456</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
